@@ -22,6 +22,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Cushion Haus | Sunbrella Replacement Cushions",
   description: "Sunbrella replacement cushions for Athena, Luna and Nicolet outdoor furniture, with free shipping.",
+  // Test site: keep it out of search results until launch. Remove before going live.
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
