@@ -20,6 +20,15 @@ export type Drape = { shade: string; mask: string; base: string }; // base: fabr
 // All Athena photos were shot in Cast Ash (40428-0000).
 const athenaDrape = (name: string, v = 1): Drape => ({ shade: `/athena/${name}-shade.jpg?v=${v}`, mask: `/athena/${name}-mask.png?v=${v}`, base: "40428-0000" });
 
+// Athena photos used by the size galleries
+const A_SECTIONAL = { src: "/athena/hero.jpg?v=7", alt: "Member's Mark Athena L-Sectional, front view", drape: athenaDrape("hero") };
+const A_CLUB = [
+  { src: "/athena/club-front.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front", 3) },
+  { src: "/athena/club-right.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, angle", drape: athenaDrape("club-right", 3) },
+  { src: "/athena/club-left.jpg?v=4", alt: "Member's Mark Athena club chair cushion set in Cast Ash, seat detail", drape: athenaDrape("club-left", 4) },
+];
+const A_CORNER = { src: "/athena/corner-front.jpg?v=2", alt: "Member's Mark Athena corner cushion set in Cast Ash", drape: athenaDrape("corner-front", 2) };
+
 export type Product = {
   slug: string;
   name: string;
@@ -69,6 +78,7 @@ export const PRODUCTS: Product[] = [
       {
         id: "set",
         label: "L-Sectional set",
+        gallery: [A_SECTIONAL, ...A_CLUB, A_CORNER],
         item: "1029C32ATH38CCSET",
         price: 1200, // $950 for 5 club chair sets + $250 for the corner set
         includes: [
@@ -86,11 +96,7 @@ export const PRODUCTS: Product[] = [
         // One club chair cushion set, for replacing part of the sectional.
         id: "single",
         label: "Single club chair set",
-        gallery: [
-          { src: "/athena/club-front.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front", 3) },
-          { src: "/athena/club-right.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, angle", drape: athenaDrape("club-right", 3) },
-          { src: "/athena/club-left.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, seat detail", drape: athenaDrape("club-left", 3) },
-        ],
+        gallery: [A_SECTIONAL, ...A_CLUB],
         item: "1029C32ATH38CC",
         price: 190, // Frame Database Data tab: $950 for 5 club chair sets
         includes: [
@@ -106,9 +112,7 @@ export const PRODUCTS: Product[] = [
         // The corner cushion set on its own. Price from the Frame Database Data tab.
         id: "corner",
         label: "Corner cushion set",
-        gallery: [
-          { src: "/athena/corner-front.jpg?v=2", alt: "Member's Mark Athena corner cushion set in Cast Ash", drape: athenaDrape("corner-front", 2) },
-        ],
+        gallery: [A_SECTIONAL, A_CORNER],
         item: "1029C32ATH38CO",
         price: 250,
         includes: [
