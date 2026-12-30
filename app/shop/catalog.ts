@@ -23,7 +23,7 @@ const athenaDrape = (name: string, v = 1): Drape => ({ shade: `/athena/${name}-s
 // Athena photos used by the size galleries
 const A_SECTIONAL = { src: "/athena/hero.jpg?v=7", alt: "Member's Mark Athena L-Sectional, front view", drape: athenaDrape("hero") };
 const A_CLUB = [
-  { src: "/athena/club-front.jpg?v=4", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front", 4) },
+  { src: "/athena/club-front.jpg?v=5", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front", 5) },
   { src: "/athena/club-right.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, angle", drape: athenaDrape("club-right", 3) },
   { src: "/athena/club-left.jpg?v=4", alt: "Member's Mark Athena club chair cushion set in Cast Ash, seat detail", drape: athenaDrape("club-left", 4) },
 ];
