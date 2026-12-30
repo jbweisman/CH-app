@@ -18,7 +18,7 @@ export default function ProductPage({ slug }: { slug: string }) {
 
   const option = p.options.find((o) => o.id === optionId) ?? p.options[0];
   const fabric = FABRICS.find((f) => f.id === fabricId) ?? FABRICS[0];
-  const gallery = p.images.gallery;
+  const gallery = option.gallery ?? p.images.gallery; // a size can have its own photos
   const n = gallery.length;
 
   // Mobile buy bar: shown once the main "Add to bag" button scrolls out of view.
@@ -88,7 +88,7 @@ export default function ProductPage({ slug }: { slug: string }) {
               <div className={s.options}>
                 {p.options.map((o) => (
                   <button key={o.id} type="button" aria-pressed={o.id === optionId}
-                    className={`${s.option} ${o.id === optionId ? s.optionOn : ""}`} onClick={() => setOptionId(o.id)}>
+                    className={`${s.option} ${o.id === optionId ? s.optionOn : ""}`} onClick={() => { setOptionId(o.id); setView(0); }}>
                     <span>{o.label}</span><span className={s.optionPrice}>{money(o.price)}</span>
                   </button>
                 ))}

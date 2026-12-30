@@ -12,6 +12,7 @@ export type ProductOption = {
   price: number;
   includes: { count: number; label: string }[];
   cushions: Cushion[];
+  gallery?: { src: string; alt: string; drape?: Drape }[]; // photos for this size only; falls back to the collection gallery
 };
 // Fabric "drape": a shaded copy of the photo (cushions neutral gray) plus a cushion mask.
 // The page tints the masked area with the selected fabric color.
@@ -85,6 +86,11 @@ export const PRODUCTS: Product[] = [
         // One club chair cushion set, for replacing part of the sectional.
         id: "single",
         label: "Single club chair set",
+        gallery: [
+          { src: "/athena/club-front.jpg?v=1", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front") },
+          { src: "/athena/club-right.jpg?v=1", alt: "Member's Mark Athena club chair cushion set in Cast Ash, angle", drape: athenaDrape("club-right") },
+          { src: "/athena/club-left.jpg?v=1", alt: "Member's Mark Athena club chair cushion set in Cast Ash, seat detail", drape: athenaDrape("club-left") },
+        ],
         item: "1029C32ATH38CC",
         price: 190, // Frame Database Data tab: $950 for 5 club chair sets
         includes: [
