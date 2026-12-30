@@ -62,8 +62,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "athena",
     name: "Athena",
-    title: "Member's Mark Athena L-Sectional Cushion Set",
-    fits: "Fits the Sam's Club Member's Mark Athena L-Sectional",
+    title: "Member's Mark Athena L‑Sectional Cushion Set",
+    fits: "Fits the Sam's Club Member's Mark Athena L‑Sectional",
     options: [
       {
         id: "set",
