@@ -15,6 +15,7 @@ export default function ProductPage({ slug }: { slug: string }) {
   const buyRef = useRef<HTMLDivElement | null>(null);
   const productRef = useRef<HTMLElement | null>(null);
   const touchX = useRef<number | null>(null);
+  const swatchRow = useRef<HTMLDivElement | null>(null);
 
   const option = p.options.find((o) => o.id === optionId) ?? p.options[0];
   const fabric = FABRICS.find((f) => f.id === fabricId) ?? FABRICS[0];
@@ -29,6 +30,23 @@ export default function ProductPage({ slug }: { slug: string }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  // Fabric picked on the listing page arrives as ?fabric=<Sunbrella item>
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("fabric");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only readable after mount
+    if (id && FABRICS.some((f) => f.id === id)) setFabricId(id);
+  }, []);
+  // Keep the selected swatch visible in the sideways-scrolling row (phones)
+  useEffect(() => {
+    const row = swatchRow.current, on = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (row && on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  }, [fabricId]);
+  const pickFabric = (id: string) => {
+    setFabricId(id);
+    const u = new URL(window.location.href); u.searchParams.set("fabric", id);
+    window.history.replaceState(null, "", u);
+  };
 
   const addToBag = () => add({ slug: p.slug, optionId: option.id, fabricId, qty });
   const toProduct = () => productRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -82,6 +100,17 @@ export default function ProductPage({ slug }: { slug: string }) {
             </span>
           </div>
 
+          {/* FABRIC: boxed, right under the price so the photo and swatches share one screen */}
+          <div className={s.fabricBox}>
+            <div className={s.fieldHead}>
+              <span>Fabric</span><span className={s.fabricName}>{fabric.name}</span>
+            </div>
+            <div ref={swatchRow} className={s.swatches}>
+              {FABRICS.map((f) => <Swatch key={f.id} f={f} selected={f.id === fabricId} onPick={() => pickFabric(f.id)} />)}
+            </div>
+            <p className={s.brandNote}>Sunbrella® performance fabric</p>
+          </div>
+
           {p.options.length > 1 && (
             <>
               <div className={s.fieldHead}><span>Size</span></div>
@@ -96,13 +125,6 @@ export default function ProductPage({ slug }: { slug: string }) {
             </>
           )}
 
-          <div className={s.fieldHead}>
-            <span>Fabric</span><span className={s.fabricName}>{fabric.name}</span>
-          </div>
-          <div className={s.swatches}>
-            {FABRICS.map((f) => <Swatch key={f.id} f={f} selected={f.id === fabricId} onPick={() => setFabricId(f.id)} />)}
-          </div>
-          <p className={s.brandNote}>Sunbrella® performance fabric</p>
 
           <div ref={buyRef} className={s.buyRow}>
             <div className={s.qty} aria-label="Quantity">
@@ -181,7 +203,7 @@ export default function ProductPage({ slug }: { slug: string }) {
         <div className={s.fabricGrid}>
           {FABRICS.map((f) => (
             <div key={f.id} className={s.fabricTile}>
-              <Swatch f={f} size="lg" selected={f.id === fabricId} onPick={() => { setFabricId(f.id); toProduct(); }} />
+              <Swatch f={f} size="lg" selected={f.id === fabricId} onPick={() => { pickFabric(f.id); toProduct(); }} />
               <span className={s.fabricLabel}>{f.name}</span>
             </div>
           ))}

@@ -284,3 +284,55 @@
   .ch-productHasCompare { grid-template-areas: "gallery" "details" "compare"; grid-template-columns: 1fr; grid-template-rows: none; gap: 28px; }
   .ch-compareSide { padding: 12px 20px 0; }
 }
+
+/* ---- PDP: fabric box, photo stays in view ---- */
+.ch-fabricBox { border: 1px solid var(--line); padding: 18px 18px 6px; margin: 0 0 28px; }
+.ch-fabricBox .ch-fieldHead { margin-bottom: 14px; }
+.ch-fabricBox .ch-brandNote { margin: 0 0 12px; }
+@media (min-width: 901px) {
+  .ch-product > .ch-gallery { position: sticky; top: 96px; align-self: start; }
+  .ch-details { position: static; }
+}
+@media (max-width: 900px) {
+  .ch-mainView { aspect-ratio: 4 / 3; }
+  .ch-fabricBox { padding: 14px 14px 4px; margin-bottom: 24px; }
+  /* one row of swatches that scrolls sideways, so the box stays short */
+  .ch-fabricBox .ch-swatches { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 54px; gap: 10px; overflow-x: auto; padding: 4px 4px 8px; margin: -4px -4px 6px; scrollbar-width: none; }
+  .ch-fabricBox .ch-swatches::-webkit-scrollbar { display: none; }
+  .ch-fabricBox .ch-swatch { width: 54px; height: 54px; }
+}
+
+/* ---- PLP: collection cards with fabric swatches ---- */
+.ch-plp { max-width: 1280px; margin: 0 auto; padding: 64px 24px 72px; scroll-margin-top: 110px; }
+.ch-plpHead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 28px; }
+.ch-plpTitle { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 38px); margin: 0; }
+.ch-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 22px; }
+.ch-card { display: flex; flex-direction: column; min-width: 0; }
+.ch-cardImgWrap { display: block; aspect-ratio: 4 / 3; background: var(--cream); overflow: hidden; }
+.ch-cardImg { width: 100%; height: 100%; object-fit: cover; display: flex; transition: transform 0.4s ease; }
+.ch-cardImgWrap:hover .ch-cardImg { transform: scale(1.02); }
+.ch-cardSwatches { display: flex; align-items: center; gap: 8px; margin: 14px 0 12px; }
+.ch-cardSwatch { position: relative; width: 30px; height: 30px; padding: 0; border: none; border-radius: 2px; cursor: pointer; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); flex: none; }
+.ch-cardSwatch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ch-cardSwatchOn { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+.ch-cardMore { font-size: 13px; color: var(--ink); text-decoration: none; padding: 0 4px; }
+.ch-cardText { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+.ch-cardName { font-size: 15px; line-height: 1.35; }
+.ch-cardFits { font-size: 12px; color: var(--muted); }
+.ch-cardPrice { font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif; font-size: 15px; margin-top: 4px; font-variant-numeric: lining-nums tabular-nums; }
+.ch-cardShip { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); font-weight: 600; }
+@media (max-width: 900px) {
+  .ch-plp { padding: 40px 16px 56px; }
+  .ch-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+  .ch-cardSwatches { gap: 6px; }
+  .ch-cardSwatch { width: 24px; height: 24px; }
+}
+@media (max-width: 520px) {
+  .ch-cards { grid-template-columns: 1fr; }
+  .ch-cardSwatch { width: 30px; height: 30px; }
+}
+/* keep the scrolling swatch row inside the column instead of widening the page */
+.ch-details, .ch-fabricBox, .ch-compareSide { min-width: 0; }
+@media (max-width: 900px) {
+  .ch-product, .ch-productHasCompare { grid-template-columns: minmax(0, 1fr); }
+}
