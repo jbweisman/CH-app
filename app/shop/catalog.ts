@@ -18,7 +18,7 @@ export type ProductOption = {
 // The page tints the masked area with the selected fabric color.
 export type Drape = { shade: string; mask: string; base: string }; // base: fabric id already in the photo
 // All Athena photos were shot in Cast Ash (40428-0000).
-const athenaDrape = (name: string): Drape => ({ shade: `/athena/${name}-shade.jpg?v=1`, mask: `/athena/${name}-mask.png?v=1`, base: "40428-0000" });
+const athenaDrape = (name: string, v = 1): Drape => ({ shade: `/athena/${name}-shade.jpg?v=${v}`, mask: `/athena/${name}-mask.png?v=${v}`, base: "40428-0000" });
 
 export type Product = {
   slug: string;
@@ -87,9 +87,9 @@ export const PRODUCTS: Product[] = [
         id: "single",
         label: "Single club chair set",
         gallery: [
-          { src: "/athena/club-front.jpg?v=1", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front") },
-          { src: "/athena/club-right.jpg?v=1", alt: "Member's Mark Athena club chair cushion set in Cast Ash, angle", drape: athenaDrape("club-right") },
-          { src: "/athena/club-left.jpg?v=1", alt: "Member's Mark Athena club chair cushion set in Cast Ash, seat detail", drape: athenaDrape("club-left") },
+          { src: "/athena/club-front.jpg?v=2", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front", 2) },
+          { src: "/athena/club-right.jpg?v=2", alt: "Member's Mark Athena club chair cushion set in Cast Ash, angle", drape: athenaDrape("club-right", 2) },
+          { src: "/athena/club-left.jpg?v=2", alt: "Member's Mark Athena club chair cushion set in Cast Ash, seat detail", drape: athenaDrape("club-left", 2) },
         ],
         item: "1029C32ATH38CC",
         price: 190, // Frame Database Data tab: $950 for 5 club chair sets
@@ -106,6 +106,9 @@ export const PRODUCTS: Product[] = [
         // The corner cushion set on its own. Price from the Frame Database Data tab.
         id: "corner",
         label: "Corner cushion set",
+        gallery: [
+          { src: "/athena/corner-front.jpg?v=1", alt: "Member's Mark Athena corner cushion set in Cast Ash", drape: athenaDrape("corner-front") },
+        ],
         item: "1029C32ATH38CO",
         price: 250,
         includes: [
