@@ -62,8 +62,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "athena",
     name: "Athena",
-    title: "Athena Sectional Cushion Set",
-    fits: "Fits the Member's Mark Athena L-Sectional",
+    title: "Member's Mark Athena L-Sectional Cushion Set",
+    fits: "Fits the Sam's Club Member's Mark Athena L-Sectional",
     options: [
       {
         id: "set",
@@ -115,13 +115,13 @@ export const PRODUCTS: Product[] = [
     ],
     overall: [{ label: "Sectional", value: "118″ W × 92.75″ D × 33.5″ H" }],
     images: {
-      hero: { src: "/athena/hero.jpg?v=7", alt: "Athena L-sectional with light cushions on a patio", position: "center 88%", drape: athenaDrape("hero") },
+      hero: { src: "/athena/hero.jpg?v=7", alt: "Member's Mark Athena L-Sectional with light cushions on a patio", position: "center 88%", drape: athenaDrape("hero") },
       gallery: [
-        { src: "/athena/hero.jpg?v=7", alt: "Athena sectional, front view", drape: athenaDrape("hero") },
-        { src: "/athena/gallery-02.jpg?v=7", alt: "Athena sectional, wide view", drape: athenaDrape("gallery-02") },
-        { src: "/athena/gallery-03.jpg?v=7", alt: "Athena sectional, side view", drape: athenaDrape("gallery-03") },
-        { src: "/athena/gallery-04.jpg?v=7", alt: "Athena sectional with armless chair pulled out", drape: athenaDrape("gallery-04") },
-        { src: "/athena/gallery-05.jpg?v=7", alt: "Athena woven frame, close-up" },
+        { src: "/athena/hero.jpg?v=7", alt: "Member's Mark Athena L-Sectional, front view", drape: athenaDrape("hero") },
+        { src: "/athena/gallery-02.jpg?v=7", alt: "Member's Mark Athena L-Sectional, wide view", drape: athenaDrape("gallery-02") },
+        { src: "/athena/gallery-03.jpg?v=7", alt: "Member's Mark Athena L-Sectional, side view", drape: athenaDrape("gallery-03") },
+        { src: "/athena/gallery-04.jpg?v=7", alt: "Member's Mark Athena L-Sectional with armless chair pulled out", drape: athenaDrape("gallery-04") },
+        { src: "/athena/gallery-05.jpg?v=7", alt: "Member's Mark Athena woven frame, close-up" },
       ],
       editorial: [], // five location shots, all in the gallery
     },
@@ -130,8 +130,8 @@ export const PRODUCTS: Product[] = [
       source: "https://www.samsclub.com/ip/17766713345",
       rows: [
         { label: "Cushion Haus cushion set", detail: "5 club chair sets + 1 corner set", price: "$1,200", ours: true },
-        { label: "New Athena 7-piece set, Sam's Club", detail: "Frame, benches, fire pit and cushions", price: "$2,299", ours: false },
-        { label: "Athena replacement cushions, Sam's Club", detail: "Not sold separately", price: "—", ours: false },
+        { label: "New Member's Mark Athena 7-piece set, Sam's Club", detail: "Frame, benches, fire pit and cushions", price: "$2,299", ours: false },
+        { label: "Member's Mark Athena replacement cushions, Sam's Club", detail: "Not sold separately", price: "—", ours: false },
       ],
     },
   },
@@ -139,7 +139,7 @@ export const PRODUCTS: Product[] = [
     slug: "luna",
     name: "Luna",
     title: "Luna Cushion Sets",
-    fits: "Fits the Luna collection by Agio, sold at Costco",
+    fits: "Fits the Costco Agio Luna collection",
     options: [
       {
         id: "chair",
@@ -170,7 +170,7 @@ export const PRODUCTS: Product[] = [
     slug: "nicolet",
     name: "Nicolet",
     title: "Nicolet Cushion Sets",
-    fits: "Fits the Nicolet collection by Agio, sold at Costco",
+    fits: "Fits the Costco Agio Nicolet collection",
     options: [
       {
         id: "chair",
