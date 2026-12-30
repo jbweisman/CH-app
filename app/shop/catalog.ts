@@ -87,9 +87,9 @@ export const PRODUCTS: Product[] = [
         id: "single",
         label: "Single club chair set",
         gallery: [
-          { src: "/athena/club-front.jpg?v=2", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front", 2) },
-          { src: "/athena/club-right.jpg?v=2", alt: "Member's Mark Athena club chair cushion set in Cast Ash, angle", drape: athenaDrape("club-right", 2) },
-          { src: "/athena/club-left.jpg?v=2", alt: "Member's Mark Athena club chair cushion set in Cast Ash, seat detail", drape: athenaDrape("club-left", 2) },
+          { src: "/athena/club-front.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, front", drape: athenaDrape("club-front", 3) },
+          { src: "/athena/club-right.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, angle", drape: athenaDrape("club-right", 3) },
+          { src: "/athena/club-left.jpg?v=3", alt: "Member's Mark Athena club chair cushion set in Cast Ash, seat detail", drape: athenaDrape("club-left", 3) },
         ],
         item: "1029C32ATH38CC",
         price: 190, // Frame Database Data tab: $950 for 5 club chair sets
@@ -107,7 +107,7 @@ export const PRODUCTS: Product[] = [
         id: "corner",
         label: "Corner cushion set",
         gallery: [
-          { src: "/athena/corner-front.jpg?v=1", alt: "Member's Mark Athena corner cushion set in Cast Ash", drape: athenaDrape("corner-front") },
+          { src: "/athena/corner-front.jpg?v=2", alt: "Member's Mark Athena corner cushion set in Cast Ash", drape: athenaDrape("corner-front", 2) },
         ],
         item: "1029C32ATH38CO",
         price: 250,
