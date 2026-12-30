@@ -43,16 +43,6 @@ export default function ProductPage({ slug }: { slug: string }) {
     <div className={s.page}>
       <SiteHeader active={p.slug} />
 
-      {/* HERO */}
-      <section className={s.hero}>
-        <DrapedPhoto src={p.images.hero.src} alt={p.images.hero.alt} className={s.heroImg} position={p.images.hero.position} drape={p.images.hero.drape} fabric={fabric} />
-        <div className={s.heroText}>
-          <p className={s.eyebrow}>The {p.name} Collection</p>
-          <h1 className={s.heroTitle}>Made for your {p.name}.</h1>
-          <button type="button" className={s.heroCta} onClick={toProduct}>Shop {p.name}</button>
-        </div>
-      </section>
-
       {/* PRODUCT */}
       <section ref={productRef} className={`${s.product} ${p.comparison ? s.productHasCompare : ""}`}>
         <div className={s.gallery}>
@@ -83,7 +73,7 @@ export default function ProductPage({ slug }: { slug: string }) {
 
         <div className={s.details}>
           <p className={s.fits}>{p.fits}</p>
-          <h2 className={s.name}>{p.title}</h2>
+          <h1 className={s.name}>{p.title}</h1>
           <div className={s.priceRow}>
             <p className={s.price}>{money(option.price)}</p>
             <span className={s.shipBadge}>

@@ -117,6 +117,7 @@ export const PRODUCTS: Product[] = [
     images: {
       hero: { src: "/athena/hero.jpg?v=7", alt: "Athena L-sectional with light cushions on a patio", position: "center 88%", drape: athenaDrape("hero") },
       gallery: [
+        { src: "/athena/hero.jpg?v=7", alt: "Athena sectional, front view", drape: athenaDrape("hero") },
         { src: "/athena/gallery-02.jpg?v=7", alt: "Athena sectional, wide view", drape: athenaDrape("gallery-02") },
         { src: "/athena/gallery-03.jpg?v=7", alt: "Athena sectional, side view", drape: athenaDrape("gallery-03") },
         { src: "/athena/gallery-04.jpg?v=7", alt: "Athena sectional with armless chair pulled out", drape: athenaDrape("gallery-04") },
