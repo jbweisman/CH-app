@@ -62,7 +62,7 @@ export default function HomePage() {
 
       <section id="collections" className={s.plp}>
         <div className={s.plpHead}>
-          <h2 className={s.plpTitle}>Outdoor Cushions</h2>
+          <h2 className={s.plpTitle}>Outdoor Replacement Cushions</h2>
           <span className={s.muted}>{PRODUCTS.length} collections · {FABRICS.length} Sunbrella fabrics</span>
         </div>
         <div className={s.cards}>

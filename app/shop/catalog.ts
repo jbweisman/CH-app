@@ -72,7 +72,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "athena",
     name: "Athena",
-    title: "Member's Mark Athena L‑Sectional Cushion Set",
+    title: "Member's Mark Athena L‑Sectional Replacement Cushion Set",
     fits: "Fits the Sam's Club Member's Mark Athena L‑Sectional",
     options: [
       {
@@ -151,7 +151,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "luna",
     name: "Luna",
-    title: "Luna Cushion Sets",
+    title: "Luna Replacement Cushion Sets",
     fits: "Fits the Costco Agio Luna collection",
     options: [
       {
@@ -182,7 +182,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "nicolet",
     name: "Nicolet",
-    title: "Nicolet Cushion Sets",
+    title: "Nicolet Replacement Cushion Sets",
     fits: "Fits the Costco Agio Nicolet collection",
     options: [
       {
